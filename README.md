@@ -35,7 +35,9 @@ The reference inputs are static Nerd Fonts 3.5.1 Propo builds of Iosevka 34.8.0.
 
 ## Credits and licensing
 
-This independent utility has no separate code license yet. Generated copies retain the original font licensing and copyright notices.
+Copyright © 2026 Blackrobe. The patcher, tests, comparison page and documentation are licensed under the [SIL Open Font License 1.1](LICENSE). This project declares no Reserved Font Names.
+
+The upstream fonts, icons and dependencies retain their own licenses. The patcher preserves the embedded copyright and license notices in generated copies.
 
 - [Iosevka](https://github.com/be5invis/Iosevka) by Renzhi Li (Belleve Invis), [SIL Open Font License 1.1](https://github.com/be5invis/Iosevka/blob/v34.8.0/LICENSE.md).
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) by Ryan L McIntyre and contributors. See the [project licenses](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.1/LICENSE) and [individual icon licenses](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.1/license-audit.md) before redistributing generated fonts.

@@ -1,3 +1,5 @@
+# Copyright (c) 2026, Blackrobe
+# SPDX-License-Identifier: OFL-1.1-no-RFN
 """Run against local originals with IOSEVKA_DIR pointing at their folder."""
 import os
 from pathlib import Path

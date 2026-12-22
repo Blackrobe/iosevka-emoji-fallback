@@ -1,3 +1,5 @@
+# Copyright (c) 2026, Blackrobe
+# SPDX-License-Identifier: OFL-1.1-no-RFN
 """Create local emoji-fallback copies of Iosevka Term Nerd Font Propo."""
 import argparse
 from io import BytesIO
