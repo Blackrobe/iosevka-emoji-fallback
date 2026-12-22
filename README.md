@@ -1,6 +1,6 @@
 # Iosevka emoji fallback
 
-Does 🙃 look like a tiny text symbol between two colorful faces? A terminal can use the monochrome glyph in your coding font before it tries the system emoji font. This Python tool makes a separate copy of Iosevka that lets the renderer look elsewhere for 75 emoji, or 82 with the optional Plus families.
+Does 🙃 look like a tiny text symbol between two colorful faces? A terminal can use the monochrome glyph in your coding font before it tries the system emoji font. This Python tool makes a separate copy of Iosevka that lets the renderer look elsewhere for 82 emoji.
 
 | Before | After |
 | --- | --- |
@@ -8,10 +8,10 @@ Does 🙃 look like a tiny text symbol between two colorful faces? A terminal ca
 
 [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Check the result](#check-the-result)
 
-| Original Nerd Fonts family | Default | With `--plus` |
-| --- | --- | --- |
-| IosevkaTerm Nerd Font Propo | **Iosevka Term Emoji** | **Iosevka Term Emoji Plus** |
-| IosevkaTermSlab Nerd Font Propo | **Iosevka Term Slab Emoji** | **Iosevka Slab Emoji Plus** |
+| Original Nerd Fonts family | Select after installation |
+| --- | --- |
+| IosevkaTerm Nerd Font Propo | **Iosevka Term Emoji** |
+| IosevkaTermSlab Nerd Font Propo | **Iosevka Term Slab Emoji** |
 
 The copies keep the original letter shapes, spacing, ligatures and Nerd Font icons. The downloads contain the patcher and example screenshots. You supply the fonts. Color, alignment and fallback depend on your app and operating system.
 
@@ -23,9 +23,7 @@ Download this project as a [ZIP](https://github.com/Blackrobe/iosevka-emoji-fall
 2. Create an `originals` folder next to `patch.py`. Extract your **Propo** TTF files directly into it. Start with Regular, Medium, Bold and their italic styles. Example filenames include `IosevkaTermNerdFontPropo-Regular.ttf` and `IosevkaTermSlabNerdFontPropo-Medium.ttf`.
 3. Open a terminal in the project folder. Follow the section for your operating system.
 
-**For Plus**, add `--plus` after `originals` in the patch command below. Start from the original Propo fonts even if you already have the default copies installed. The Plus families can coexist with those copies.
-
-Plus also lets your system render ⚠️ ❤️ ☀️ ⚙️ ⏱️ ☑️ ❄️. Removing the base mappings affects plain text too, even without the emoji selector. Keep the default version if you prefer Iosevka’s own text glyphs for these seven symbols. Both versions preserve digits, ASCII punctuation, arrows and private-use icons.
+**Upgrading from v1.0.0 or v1.0.1?** Build from the original Nerd Fonts in a fresh output folder. The standard command now covers all 82 symbols. Replace your older patched copies before installing the new ones. Select the family names above. Leave your original Propo fonts installed.
 
 ### Windows
 
@@ -65,7 +63,7 @@ fc-cache -f "$font_dir"
 
 ## Check the result
 
-Restart your terminal when convenient. Select your new family from the table above and compare these lines with the original family.
+Restart your terminal when convenient. Select **Iosevka Term Emoji** or **Iosevka Term Slab Emoji** and compare these lines with the original family.
 
 > 😂 😉 🙃 😎 😐 😶 🙁 🙂 ✅ ❌ ⚡ ⭐ 🔔 🖤 🤍
 >
@@ -79,7 +77,7 @@ Open [compare.html](compare.html) locally for a browser comparison. Browsers and
 
 ## What changes
 
-The fixed list in [patch.py](patch.py) covers 75 default emoji shared by both tested fonts and Segoe UI Emoji. The tool removes their Unicode mappings and changes the font names so the copies can coexist. It leaves the glyph outlines in place. This is a targeted workaround for single characters. Complex sequences, flags and terminal cell widths can still vary.
+The fixed list in [patch.py](patch.py) covers 75 default emoji and seven text symbols shared by both tested fonts and Segoe UI Emoji. Those seven symbols (⚠ ❤ ☀ ⚙ ⏱ ☑ ❄) use fallback even in plain text. ASCII punctuation, digits, arrows and Nerd Font icons keep their original mappings. The tool removes their Unicode mappings and changes the font names so the copies can coexist. It leaves the glyph outlines in place. This is a targeted workaround for single characters. Complex sequences, flags and terminal cell widths can still vary.
 
 The reference inputs are static Nerd Fonts 3.5.1 Propo builds of Iosevka 34.8.0. To exercise the integration tests, set the `IOSEVKA_DIR` environment variable to a folder containing all six styles listed above for both families. Run `python -m unittest -v`. Without that variable the font integration test is skipped.
 
