@@ -1,0 +1,7 @@
+*.ttf
+*.otf
+*.woff*
+*.zip
+patched/
+.venv/
+__pycache__/
