@@ -1,6 +1,6 @@
 # Iosevka emoji fallback
 
-Does 🙃 look like a tiny text symbol between two colorful faces? A terminal can use the monochrome glyph in your coding font before it tries the system emoji font. This Python tool makes a separate copy of Iosevka that lets the renderer look elsewhere for 75 emoji.
+Does 🙃 look like a tiny text symbol between two colorful faces? A terminal can use the monochrome glyph in your coding font before it tries the system emoji font. This Python tool makes a separate copy of Iosevka that lets the renderer look elsewhere for 75 emoji, or 82 with the optional Plus families.
 
 | Before | After |
 | --- | --- |
@@ -8,10 +8,10 @@ Does 🙃 look like a tiny text symbol between two colorful faces? A terminal ca
 
 [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Check the result](#check-the-result)
 
-| Original Nerd Fonts family | Select after installation |
-| --- | --- |
-| IosevkaTerm Nerd Font Propo | **Iosevka Term Emoji** |
-| IosevkaTermSlab Nerd Font Propo | **Iosevka Term Slab Emoji** |
+| Original Nerd Fonts family | Default | With `--plus` |
+| --- | --- | --- |
+| IosevkaTerm Nerd Font Propo | **Iosevka Term Emoji** | **Iosevka Term Emoji Plus** |
+| IosevkaTermSlab Nerd Font Propo | **Iosevka Term Slab Emoji** | **Iosevka Slab Emoji Plus** |
 
 The copies keep the original letter shapes, spacing, ligatures and Nerd Font icons. The downloads contain the patcher and example screenshots. You supply the fonts. Color, alignment and fallback depend on your app and operating system.
 
@@ -22,6 +22,10 @@ Download this project as a [ZIP](https://github.com/Blackrobe/iosevka-emoji-fall
 1. Download [Iosevka Term](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTerm.zip), [Term Slab](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTermSlab.zip), or both.
 2. Create an `originals` folder next to `patch.py`. Extract your **Propo** TTF files directly into it. Start with Regular, Medium, Bold and their italic styles. Example filenames include `IosevkaTermNerdFontPropo-Regular.ttf` and `IosevkaTermSlabNerdFontPropo-Medium.ttf`.
 3. Open a terminal in the project folder. Follow the section for your operating system.
+
+**For Plus**, add `--plus` after `originals` in the patch command below. Start from the original Propo fonts even if you already have the default copies installed. The Plus families can coexist with those copies.
+
+Plus also lets your system render ⚠️ ❤️ ☀️ ⚙️ ⏱️ ☑️ ❄️. Removing the base mappings affects plain text too, even without the emoji selector. Keep the default version if you prefer Iosevka’s own text glyphs for these seven symbols. Both versions preserve digits, ASCII punctuation, arrows and private-use icons.
 
 ### Windows
 
@@ -61,9 +65,11 @@ fc-cache -f "$font_dir"
 
 ## Check the result
 
-Restart your terminal when convenient. Select **Iosevka Term Emoji** or **Iosevka Term Slab Emoji** and compare this line with the original family.
+Restart your terminal when convenient. Select your new family from the table above and compare these lines with the original family.
 
 > 😂 😉 🙃 😎 😐 😶 🙁 🙂 ✅ ❌ ⚡ ⭐ 🔔 🖤 🤍
+>
+> ⚠️ ❤️ ☀️ ☁️ ✈️ ⚙️ 🛠️ ⏱️ ☑️ ❄️
 
 Open [compare.html](compare.html) locally for a browser comparison. Browsers and terminals may choose different fallback fonts. If you see empty boxes, check that your terminal supports font fallback and has access to an emoji font.
 

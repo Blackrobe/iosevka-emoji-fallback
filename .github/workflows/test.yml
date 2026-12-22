@@ -39,6 +39,8 @@ jobs:
         run: |
           python -m unittest -v
           python patch.py "$IOSEVKA_DIR" -o "$RUNNER_TEMP/patched"
+          python patch.py "$IOSEVKA_DIR" --plus -o "$RUNNER_TEMP/plus"
+          test "$(find "$RUNNER_TEMP/plus" -name '*.ttf' | wc -l)" -eq 12
           test "$(find "$RUNNER_TEMP/patched" -name '*.ttf' | wc -l)" -eq 12
 
   release:
@@ -46,21 +48,23 @@ jobs:
     if: >-
       github.repository == 'Blackrobe/iosevka-emoji-fallback' &&
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.event.before == 'd2acc9609521860d228a47b8d886e5c9e9625b05' &&
-      github.event.head_commit.message == 'Release v1.0.0'
+      github.event.before == 'fdaf4d1d8557328abe9a193b6530b8a20761064b' &&
+      github.event.head_commit.message == 'Release v1.0.1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Publish v1.0.0 from the tested commit
+      - name: Publish v1.0.1 from the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
-          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "v1.0.0 · Iosevka emoji fallback" --notes-file - <<'NOTES'
-          Create local copies of Iosevka Term and Term Slab Nerd Font Propo with 75 emoji mappings removed. The original fonts stay installed.
+          gh release create v1.0.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v1.0.1 · Iosevka emoji fallback" --notes-file - <<'NOTES'
+          Use `python patch.py originals --plus` to build Iosevka Term Emoji Plus and Iosevka Slab Emoji Plus from original Propo fonts. The default patch is unchanged.
+
+          Plus removes seven more mappings for ⚠️ ❤️ ☀️ ⚙️ ⏱️ ☑️ ❄️. Their plain-text forms also use fallback. Color rendering depends on the application.
 
           Download the source archive and follow the README for Windows, macOS or Linux. Bring your own Nerd Fonts 3.5.1 files. No fonts are included.
 
