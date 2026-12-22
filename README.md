@@ -2,30 +2,74 @@
 
 Does 🙃 look like a tiny text symbol between two colorful faces? A terminal can use the monochrome glyph in your coding font before it tries the system emoji font. This Python tool makes a separate copy of Iosevka that lets the renderer look elsewhere for 75 emoji.
 
+| Before | After |
+| --- | --- |
+| ![Tiny monochrome upside-down face and symbols in herdr Desktop](docs/before.png) | ![The same lines with full-color emoji in herdr Desktop](docs/after.png) |
+
+[Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Check the result](#check-the-result)
+
 | Original Nerd Fonts family | Select after installation |
 | --- | --- |
 | IosevkaTerm Nerd Font Propo | **Iosevka Term Emoji** |
 | IosevkaTermSlab Nerd Font Propo | **Iosevka Term Slab Emoji** |
 
-The copies keep the original letter shapes, spacing, ligatures and Nerd Font icons. No fonts or emoji artwork are bundled. Color, alignment and fallback depend on your app and operating system.
+The copies keep the original letter shapes, spacing, ligatures and Nerd Font icons. The downloads contain the patcher and example screenshots. You supply the fonts. Color, alignment and fallback depend on your app and operating system.
 
-## Try it
+## Make your copies
 
-1. Install Python 3.11 or newer. Download [Iosevka Term](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTerm.zip), [Term Slab](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTermSlab.zip), or both. Extract the desired **Propo** TTF files directly into a folder called `originals` beside `patch.py`. Start with Regular, Medium and Bold and their italics.
-2. Open a terminal in the project folder. In a Python virtual environment, run
+Download this project as a [ZIP](https://github.com/Blackrobe/iosevka-emoji-fallback/archive/refs/heads/main.zip) and extract it. Install Python 3.11 or newer.
 
-   ```sh
-   python -m pip install -r requirements.txt
-   python patch.py originals
-   ```
+1. Download [Iosevka Term](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTerm.zip), [Term Slab](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTermSlab.zip), or both.
+2. Create an `originals` folder next to `patch.py`. Extract your **Propo** TTF files directly into it. Start with Regular, Medium, Bold and their italic styles. Example filenames include `IosevkaTermNerdFontPropo-Regular.ttf` and `IosevkaTermSlabNerdFontPropo-Medium.ttf`.
+3. Open a terminal in the project folder. Follow the section for your operating system.
 
-   You can also pass individual files and choose an output folder with `-o`. Folder scans only match the standard Propo filenames in that folder. The patcher runs offline and refuses to overwrite files. If a batch stops, previous outputs remain. Use a fresh destination for a retry.
-3. Install the copies in `patched/` using your operating system's font installer. On Windows, select the files, right-click and choose **Install**. Restart your terminal when convenient and select one of the new family names above.
-4. Compare these characters in your terminal before and after switching. You can also open [compare.html](compare.html) locally with both families installed.
+### Windows
 
-   > 😂 😉 🙃 😎 😐 😶 🙁 🙂 ✅ ❌ ⚡ ⭐ 🔔 🖤 🤍
+In PowerShell, run
 
-To undo, switch back to the original family and uninstall the copies. If you see empty boxes, check that your terminal supports font fallback and has access to an emoji font.
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe patch.py originals
+```
+
+In File Explorer, open `patched`, select the generated TTF files, right-click and choose **Install**. Leave the originals in place.
+
+### macOS
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python patch.py originals
+```
+
+Open Font Book and drag the TTF files from `patched/` into the window. Confirm installation for your account.
+
+### Linux
+
+Install Python's venv support and Fontconfig if your distribution packages them separately. Run these commands to install for your user only.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python patch.py originals
+font_dir="${XDG_DATA_HOME:-$HOME/.local/share}/fonts/iosevka-emoji-fallback"
+mkdir -p "$font_dir"
+cp -n patched/*.ttf "$font_dir/"
+fc-cache -f "$font_dir"
+```
+
+## Check the result
+
+Restart your terminal when convenient. Select **Iosevka Term Emoji** or **Iosevka Term Slab Emoji** and compare this line with the original family.
+
+> 😂 😉 🙃 😎 😐 😶 🙁 🙂 ✅ ❌ ⚡ ⭐ 🔔 🖤 🤍
+
+Open [compare.html](compare.html) locally for a browser comparison. Browsers and terminals may choose different fallback fonts. If you see empty boxes, check that your terminal supports font fallback and has access to an emoji font.
+
+**To undo**, select the original family again. Remove only the generated families in Windows Fonts settings or Font Book. On Linux, remove the copies you installed in the directory above and refresh the font cache.
+
+**To retry**, use a fresh output directory with `-o`. The patcher works offline after setup and refuses to overwrite files. If a batch stops, previous outputs remain. You can pass individual TTF files or folders. Folder scans only match the standard Propo filenames directly in that folder.
 
 ## What changes
 

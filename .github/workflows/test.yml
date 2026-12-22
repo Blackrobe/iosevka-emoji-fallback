@@ -1,0 +1,68 @@
+name: Font regression tests
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify upstream archives and extract the twelve reference fonts
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir originals
+          for family in IosevkaTerm IosevkaTermSlab; do
+            curl --fail --silent --show-error --location --retry 3 \
+              "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/$family.zip" -o "$family.zip"
+          done
+          sha256sum -c <<'HASHES'
+          b0dfd98968b7c7743080431257bfd082c5ef7dd4d1c674d3ce16bc5520c10cdc  IosevkaTerm.zip
+          79e3e99e5f18e5e99ead7b305c9ac2cc40df1c3ae68495d518d6ca56b2732b03  IosevkaTermSlab.zip
+          HASHES
+          for family in IosevkaTerm IosevkaTermSlab; do
+            unzip -qj "$family.zip" "${family}NerdFontPropo-"{Regular,Medium,Bold,Italic,MediumItalic,BoldItalic}.ttf -d originals
+          done
+      - name: Check both families and the CLI
+        env:
+          IOSEVKA_DIR: ${{ runner.temp }}/originals
+        run: |
+          python -m unittest -v
+          python patch.py "$IOSEVKA_DIR" -o "$RUNNER_TEMP/patched"
+          test "$(find "$RUNNER_TEMP/patched" -name '*.ttf' | wc -l)" -eq 12
+
+  release:
+    needs: fonts
+    if: >-
+      github.repository == 'Blackrobe/iosevka-emoji-fallback' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.before == 'd2acc9609521860d228a47b8d886e5c9e9625b05' &&
+      github.event.head_commit.message == 'Release v1.0.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Publish v1.0.0 from the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "v1.0.0 · Iosevka emoji fallback" --notes-file - <<'NOTES'
+          Create local copies of Iosevka Term and Term Slab Nerd Font Propo with 75 emoji mappings removed. The original fonts stay installed.
+
+          Download the source archive and follow the README for Windows, macOS or Linux. Bring your own Nerd Fonts 3.5.1 files. No fonts are included.
+
+          The tests cover Regular, Medium, Bold and their italics for both families. Emoji rendering depends on your terminal and system emoji font.
+          NOTES
